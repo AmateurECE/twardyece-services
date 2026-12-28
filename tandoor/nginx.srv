@@ -1,6 +1,6 @@
 upstream tandoor {
     keepalive 32;
-    server public_tandoor:8080;
+    server public_tandoor;
 }
 
 server {

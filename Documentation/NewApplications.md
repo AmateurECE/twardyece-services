@@ -18,6 +18,19 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE tandoor TO tandoor;
 GRANT
 ```
 
+Or, to create a user that has read-only privileges:
+
+```
+gnucash=# CREATE USER ethantwardy WITH PASSWORD '************';
+CREATE ROLE
+gnucash=# GRANT CONNECT ON DATABASE gnucash TO ethantwardy;
+GRANT
+gnucash=# GRANT USAGE ON SCHEMA public to ethantwardy;
+GRANT
+gnucash=# GRANT SELECT ON ALL TABLES IN SCHEMA public TO ethantwardy;
+GRANT
+```
+
 #. Create application secrets:
 
 ```
