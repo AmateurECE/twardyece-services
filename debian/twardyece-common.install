@@ -5,3 +5,7 @@ usr/lib/systemd/system/reverse-proxy-pre.target
 usr/lib/systemd/system/multi-user.target.wants/services-up.target
 usr/share/containers/systemd/public-services.network
 etc/ssh/sshd_config.d/ethantwardy.com.conf
+usr/lib/systemd/system/btrfs-scrub.service
+usr/lib/systemd/system/btrfs-scrub.timer
+usr/lib/systemd/system/timers.target.wants/btrfs-scrub.timer
+usr/libexec/run-btrfs-scrub.sh

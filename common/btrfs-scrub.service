@@ -1,0 +1,6 @@
+[Unit]
+Description=Scrub btrfs filesystems
+Requires=mnt-library.mount mnt-services.mount
+
+[Service]
+ExecStart=/usr/libexec/run-btrfs-scrub.sh /mnt/library /mnt/services

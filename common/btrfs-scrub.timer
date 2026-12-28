@@ -1,0 +1,8 @@
+[Unit]
+Description=Scrub btrfs filesystems
+
+[Timer]
+OnCalendar=monthly
+
+[Install]
+WantedBy=timers.target

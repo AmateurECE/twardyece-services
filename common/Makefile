@@ -22,3 +22,9 @@ install:
 	$(call addRequiresTemplate,services-pre.target,wg-quick@wg0.service)
 	: # Ensure that wg0 comes up before services-pre.target is reached.
 	$(call dropinBefore,wg-quick@wg0.service,services-pre.target)
+	:
+	: # Btrfs maintenance
+	install -Dm644 btrfs-scrub.service -t $(DESTDIR)$(SYSTEMD_SYSTEM_UNITDIR)
+	install -Dm644 btrfs-scrub.timer -t $(DESTDIR)$(SYSTEMD_SYSTEM_UNITDIR)
+	$(call addWants,timers.target,btrfs-scrub.timer)
+	install -Dm755 run-btrfs-scrub.sh -t $(DESTDIR)/usr/libexec
